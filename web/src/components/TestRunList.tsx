@@ -6,7 +6,7 @@ interface TestRun {
   name: string;
   passed: boolean;
   date: string;
-};
+}
 
 const initialRuns: TestRun[] = [
   { id: "1", name: "login test", passed: true, date: "2026-10-20" },
@@ -22,7 +22,6 @@ const TestRunList = () => {
   return (
     <>
     <input value={name} onChange={(e) => setName(e.target.value)}/>
-    {name}
       <ul>
         {runs.map((run) => (
           <li key={run.id} className={run.passed ? "" : "failed"}>
@@ -36,11 +35,14 @@ const TestRunList = () => {
       </select>
       <button
         onClick={() => {
+          if ( name.trim() === "" ) return;
+          console.log(name)
           setRuns([
             ...runs,
-            { id: crypto.randomUUID(), name: name, passed: result, date: new Date().toLocaleDateString('en-CA') },
+            { id: crypto.randomUUID(), name: name.trim(), passed: result, date: new Date().toLocaleDateString('en-CA') },
           ]);
-          console.log(runs);
+          console.log(`[${name.trim()}]`);
+          setName("")
         }}
       >
         Push
